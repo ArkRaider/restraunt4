@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+
+  /* Technical Grayscale Palette */
+  --pure-white: #ffffff;
+  --off-white: #f5f5f5;
+  --light-gray: #e0e0e0;
+  --mid-gray: #a0a0a0;
+  --dark-gray: #404040;
+  --charcoal: #1a1a1a;
+  --jet-black: #0d0d0d;
+  --pure-black: #000000;
+
+  /* Accent Colors (subtle) */
+  --accent-primary: #ffffff;
+  --accent-secondary: #808080;
+  --accent-border: #2a2a2a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-display: var(--font-cinzel);
+  --font-elegant: var(--font-cormorant);
+
+  /* Technical Grayscale System */
+  --color-white-100: #ffffff;
+  --color-white-90: #f5f5f5;
+  --color-white-80: #e0e0e0;
+
+  --color-gray-40: #a0a0a0;
+  --color-gray-50: #808080;
+  --color-gray-60: #606060;
+
+  --color-black-80: #404040;
+  --color-black-90: #1a1a1a;
+  --color-black-95: #0d0d0d;
+  --color-black-100: #000000;
+
+  /* Border & Divider Colors */
+  --color-border-light: #2a2a2a;
+  --color-border-medium: #404040;
+  --color-border-heavy: #606060;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-cinzel);
+}
+
+.font-serif {
+  font-family: var(--font-playfair);
+}
+
+.font-elegant {
+  font-family: var(--font-cormorant);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar - Technical */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pure-black);
+  border-left: 1px solid var(--charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dark-gray);
+  border-radius: 0;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mid-gray);
+}
+
+/* Animation utilities - Technical & Smooth */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drawBorder {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Utility classes for smooth animations */
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Technical grid overlay */
+.grid-overlay {
+  background-image:
+    linear-gradient(0deg, transparent 24%, var(--charcoal) 25%, var(--charcoal) 26%, transparent 27%, transparent 74%, var(--charcoal) 75%, var(--charcoal) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, var(--charcoal) 25%, var(--charcoal) 26%, transparent 27%, transparent 74%, var(--charcoal) 75%, var(--charcoal) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+  opacity: 0.1;
+}
+
+/* Scanline effect */
+.scanline-effect::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Glass morphism - Technical */
+.glass-panel {
+  background: rgba(13, 13, 13, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
